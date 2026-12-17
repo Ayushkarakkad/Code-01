@@ -1,0 +1,13 @@
+{
+  "test_size": 800,
+  "default_threshold": 0.5,
+  "best_threshold": 0.05,
+  "default_precision": 0.4,
+  "default_recall": 0.0328,
+  "default_total_cost": 18633.31,
+  "cost_precision": 0.1196,
+  "cost_recall": 0.5902,
+  "cost_total_cost": 10107.72,
+  "savings_vs_default": 8525.59,
+  "single_order_latency_ms": 7.315
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "timestamp_utc": "2026-12-17T11:05:22+00:00",
+    "order_id": "ORD-12935",
+    "customer_group": "High_Return_Segment",
+    "action": "Submit Customer Appeal",
+    "review_status": "Appeal Submitted",
+    "appeal_submitted": true,
+    "appeal_note": "Customer submitted appeal for human review",
+    "y_prob": 0.595
+  },
+  {
+    "timestamp_utc": "2026-12-17T11:05:42+00:00",
+    "order_id": "ORD-12935",
+    "customer_group": "High_Return_Segment",
+    "action": "Submit Customer Appeal",
+    "review_status": "Appeal Submitted",
+    "appeal_submitted": true,
+    "appeal_note": "Customer submitted appeal for human review",
+    "y_prob": 0.595
+  },
+  {
+    "timestamp_utc": "2026-12-17T11:05:54+00:00",
+    "order_id": "ORD-12935",
+    "customer_group": "High_Return_Segment",
+    "action": "Submit Customer Appeal",
+    "review_status": "Appeal Submitted",
+    "appeal_submitted": true,
+    "appeal_note": "Customer submitted appeal for human review",
+    "y_prob": 0.595
+  },
+  {
+    "timestamp_utc": "2026-12-17T11:06:06+00:00",
+    "order_id": "ORD-12935",
+    "customer_group": "High_Return_Segment",
+    "action": "Approve / Clear Order",
+    "review_status": "Cleared",
+    "appeal_submitted": true,
+    "appeal_note": "Approved & cleared by human reviewer",
+    "y_prob": 0.595
+  },
+  {
+    "timestamp_utc": "2026-12-17T11:06:56+00:00",
+    "order_id": "ORD-13629",
+    "customer_group": "High_Return_Segment",
+    "action": "Approve / Clear Order",
+    "review_status": "Cleared",
+    "appeal_submitted": false,
+    "appeal_note": "Approved & cleared by human reviewer",
+    "y_prob": 0.28
+  },
+  {
+    "timestamp_utc": "2026-12-17T11:07:26+00:00",
+    "order_id": "ORD-12935",
+    "customer_group": "High_Return_Segment",
+    "action": "Approve / Clear Order",
+    "review_status": "Cleared",
+    "appeal_submitted": true,
+    "appeal_note": "Approved & cleared by human reviewer",
+    "y_prob": 0.595
+  }
+]

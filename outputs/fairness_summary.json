@@ -1,0 +1,85 @@
+{
+  "explanation_backend": "shap.TreeExplainer",
+  "group_thresholds": {
+    "High_Return_Segment": 0.055,
+    "New_Shopper": 0.09,
+    "Regular_Member": 0.05,
+    "VIP_Member": 0.05
+  },
+  "before_by_group": {
+    "High_Return_Segment": {
+      "count": 104,
+      "fraud_count": 19,
+      "flagged_count": 77,
+      "false_positive_rate": 0.7412,
+      "recall_score": 0.7368
+    },
+    "New_Shopper": {
+      "count": 199,
+      "fraud_count": 14,
+      "flagged_count": 100,
+      "false_positive_rate": 0.5027,
+      "recall_score": 0.5
+    },
+    "Regular_Member": {
+      "count": 384,
+      "fraud_count": 16,
+      "flagged_count": 95,
+      "false_positive_rate": 0.2337,
+      "recall_score": 0.5625
+    },
+    "VIP_Member": {
+      "count": 113,
+      "fraud_count": 12,
+      "flagged_count": 29,
+      "false_positive_rate": 0.2277,
+      "recall_score": 0.5
+    }
+  },
+  "after_by_group": {
+    "High_Return_Segment": {
+      "count": 104,
+      "fraud_count": 19,
+      "flagged_count": 74,
+      "false_positive_rate": 0.7059,
+      "recall_score": 0.7368
+    },
+    "New_Shopper": {
+      "count": 199,
+      "fraud_count": 14,
+      "flagged_count": 64,
+      "false_positive_rate": 0.3189,
+      "recall_score": 0.3571
+    },
+    "Regular_Member": {
+      "count": 384,
+      "fraud_count": 16,
+      "flagged_count": 95,
+      "false_positive_rate": 0.2337,
+      "recall_score": 0.5625
+    },
+    "VIP_Member": {
+      "count": 113,
+      "fraud_count": 12,
+      "flagged_count": 29,
+      "false_positive_rate": 0.2277,
+      "recall_score": 0.5
+    }
+  },
+  "before_overall": {
+    "false_positive_rate": 0.3586,
+    "recall_score": 0.5902,
+    "precision_score": 0.1196,
+    "total_cost": 10107.72,
+    "flagged_count": 301
+  },
+  "after_overall": {
+    "false_positive_rate": 0.3085,
+    "recall_score": 0.5574,
+    "precision_score": 0.1298,
+    "total_cost": 9858.36,
+    "flagged_count": 262
+  },
+  "false_positive_gap_before": 0.5135,
+  "false_positive_gap_after": 0.4782
+}
