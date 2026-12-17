@@ -5,7 +5,7 @@ Cost-aware, fair, and explainable order-and-returns fraud detection built for hi
 ## Problem & Solution
 During holiday order spikes, traditional fraud filters rely on rigid accuracy-first cutoffs that either miss costly fraud or unfairly over-flag honest shoppers—especially newer accounts—without clear explanations.
 
-**The Naughty-or-Nice Radar** trains a `RandomForestClassifier` on seeded synthetic order-and-return data, tunes decision thresholds around real financial cost (missed fraud = `order_value`, false alarm = `$15.00` review fee), calibrates group-level thresholds with `fairlearn` to curb unfair false flags, generates plain-English `SHAP` (`TreeExplainer`) agent reasons, and provides a `Streamlit` console with a persisted human review and customer appeal workflow.
+**FAIRFLAG** trains a `RandomForestClassifier` on seeded synthetic order-and-return data, tunes decision thresholds around real financial cost (missed fraud = `order_value`, false alarm = `$15.00` review fee), calibrates group-level thresholds with `fairlearn` to curb unfair false flags, generates plain-English `SHAP` (`TreeExplainer`) agent reasons, and provides a `Streamlit` console with a persisted human review and customer appeal workflow.
 
 ## Tech Stack & Components Used
 - **Language & Data:** Python, NumPy, Pandas (seeded synthetic dataset of 4,000 orders and returns, zero real PII)
