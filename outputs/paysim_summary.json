@@ -1,0 +1,36 @@
+{
+  "source_path": "datasets_reference\\kaggle\\PS_20174392719_1491204439457_log.csv",
+  "nrows_loaded": 50000,
+  "filtered_rows": 18456,
+  "train_rows": 14764,
+  "test_rows": 3692,
+  "fraud_count": 100,
+  "test_fraud_count": 20,
+  "dropped_leakage_columns": [
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest"
+  ],
+  "dropped_id_columns": [
+    "nameOrig",
+    "nameDest",
+    "isFlaggedFraud"
+  ],
+  "features_used": [
+    "step",
+    "type",
+    "amount"
+  ],
+  "default_threshold": 0.5,
+  "default_precision": 0.5714,
+  "default_recall": 0.2,
+  "default_fpr": 0.0008,
+  "default_total_cost": 8722000.41,
+  "best_threshold": 0.05,
+  "cost_precision": 0.2182,
+  "cost_recall": 0.6,
+  "cost_fpr": 0.0117,
+  "cost_total_cost": 6192933.47,
+  "savings_vs_default": 2529066.94
+}

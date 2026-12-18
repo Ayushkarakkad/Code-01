@@ -9,5 +9,5 @@
   "cost_recall": 0.5902,
   "cost_total_cost": 10107.72,
   "savings_vs_default": 8525.59,
-  "single_order_latency_ms": 7.315
+  "single_order_latency_ms": 7.606
 }

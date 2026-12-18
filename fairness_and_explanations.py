@@ -7,6 +7,8 @@ import pandas as pd
 from fairlearn.metrics import MetricFrame, false_positive_rate
 from sklearn.metrics import precision_score, recall_score
 
+from test_public_datasets import evaluate_paysim, evaluate_uci_adult, find_local_adult_file, find_local_paysim_file
+
 MODEL_FEATURES = ["order_value", "account_age_days", "return_rate", "payment_type"]
 FALSE_POSITIVE_COST = 15.0
 MAX_THRESHOLD_CAP = 0.85
@@ -393,6 +395,28 @@ def main() -> None:
     print(f"\nSaved fairness summary to {fairness_path}")
     print(f"Saved explanations to     {flagged_path}")
     print(f"Initialized appeal log at {appeal_log_path}")
+
+    # Evaluate uploaded public datasets (PaySim & UCI Adult) if present in folder
+    public_benchmarks = {}
+    paysim_summary_path = os.path.join("outputs", "paysim_summary.json")
+    if os.path.exists(paysim_summary_path):
+        with open(paysim_summary_path, "r", encoding="utf-8") as f:
+            public_benchmarks["paysim"] = json.load(f)
+    elif find_local_paysim_file():
+        paysim_res = evaluate_paysim()
+        if paysim_res is not None:
+            public_benchmarks["paysim"] = paysim_res
+
+    if find_local_adult_file():
+        adult_res = evaluate_uci_adult()
+        if adult_res is not None:
+            public_benchmarks["uci_adult"] = adult_res
+
+    if public_benchmarks:
+        public_path = os.path.join("outputs", "public_benchmarks.json")
+        with open(public_path, "w", encoding="utf-8") as f:
+            json.dump(public_benchmarks, f, indent=2)
+        print(f"Saved public dataset benchmarks to {public_path}")
 
 
 if __name__ == "__main__":

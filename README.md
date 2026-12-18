@@ -1,11 +1,67 @@
-# FAIRFLAG (HackNorth — Problem 1.4)
+# Dataset Benchmark Evaluation Dashboard & FAIRFLAG (HackNorth — Problem 1.4)
+
+This folder contains:
+1. **Benchmark Evaluation Web App (`benchmark_app.py` + `benchmark_engine.py`)** — A local Streamlit + Plotly dashboard for running on-demand performance and fairness evaluations on CSV datasets stored in `datasets_reference/` (`adult.csv` and PaySim `.csv`).
+2. **The Naughty-or-Nice Radar / FAIRFLAG (`app.py`)** — Cost-aware, fair, and explainable order-and-returns fraud detection console for HackNorth Problem 1.4.
+
+---
+
+## Benchmark Evaluation Web App — Local Setup & Launch
+
+### 1. Place Datasets in `datasets_reference/`
+Create or populate the `datasets_reference/` folder inside this directory with your CSV files:
+- `datasets_reference/adult.csv` — UCI Adult dataset (supports both headered CSVs and headerless 15-column UCI `adult.data` format; `?` and whitespace are cleaned automatically).
+- `datasets_reference/<paysim_file>.csv` — PaySim mobile money fraud dataset (auto-detected by filename or `type` + `isFraud` columns).
+
+### 2. Install Dependencies
+
+Create and activate a virtual environment (optional, recommended):
+
+```powershell
+# Windows PowerShell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+*(If running on Windows without `pip` directly on PATH, use `py -m pip install -r requirements.txt`.)*
+
+### 3. Start the Benchmark Website Locally
+
+```bash
+streamlit run benchmark_app.py
+```
+
+*(On Windows if `streamlit` is not directly on PATH, run `py -m streamlit run benchmark_app.py`.)*
+
+Once started, open the local URL printed in the terminal (typically `http://localhost:8501`).
+
+### What the Dashboard Evaluates
+- **Dataset Status Indicator:** Scans `datasets_reference/` and shows all discovered `.csv` files along with auto-detected UCI Adult and PaySim targets. Click **Run / Refresh Benchmark Evaluation** (or **Rescan Folder**) on demand.
+- **UCI Adult Evaluation:** Cleans whitespace and `?` missing values, splits train/test, fits a `RandomForestClassifier` preprocessing pipeline (`ColumnTransformer` + `SimpleImputer` + `OneHotEncoder`), and reports overall **Accuracy, Precision, Recall, F1, and False-Positive Rate** alongside a `fairlearn.metrics.MetricFrame` breakdown by `sex` (**False-Positive Rate, Selection Rate, Precision, Recall, and FPR Gap**) in both a table and interactive charts.
+- **PaySim Evaluation:** Reads up to `nrows=50000` by default (configurable in the sidebar for fast browser runs or full-file loading), filters to `TRANSFER` and `CASH_OUT`, explicitly drops `oldbalanceOrg`, `newbalanceOrig`, `oldbalanceDest`, and `newbalanceDest` (plus high-cardinality ID/flag columns), trains a balanced `RandomForestClassifier` on `isFraud`, and displays **Precision, Recall, and False-Positive Rate** with safe handling for small/zero fraud counts in a sample.
+
+---
+
+## The Naughty-or-Nice Radar / FAIRFLAG (HackNorth — Problem 1.4)
 
 Cost-aware, fair, and explainable order-and-returns fraud detection built for high-volume e-commerce spikes.
 
 ## Problem & Solution
 During holiday order spikes, traditional fraud filters rely on rigid accuracy-first cutoffs that either miss costly fraud or unfairly over-flag honest shoppers—especially newer accounts—without clear explanations.
 
-**FAIRFLAG** trains a `RandomForestClassifier` on seeded synthetic order-and-return data, tunes decision thresholds around real financial cost (missed fraud = `order_value`, false alarm = `$15.00` review fee), calibrates group-level thresholds with `fairlearn` to curb unfair false flags, generates plain-English `SHAP` (`TreeExplainer`) agent reasons, and provides a `Streamlit` console with a persisted human review and customer appeal workflow.
+**The Naughty-or-Nice Radar** trains a `RandomForestClassifier` on seeded synthetic order-and-return data, tunes decision thresholds around real financial cost (missed fraud = `order_value`, false alarm = `$15.00` review fee), calibrates group-level thresholds with `fairlearn` to curb unfair false flags, generates plain-English `SHAP` (`TreeExplainer`) agent reasons, and provides a `Streamlit` console with a persisted human review and customer appeal workflow.
 
 ## Tech Stack & Components Used
 - **Language & Data:** Python, NumPy, Pandas (seeded synthetic dataset of 4,000 orders and returns, zero real PII)
